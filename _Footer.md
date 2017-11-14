@@ -1,1 +1,0 @@
-_你可以clone QuickVFL2的项目，然后运行。里面有这个DEMO的源代码。_
