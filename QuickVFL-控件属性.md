@@ -135,8 +135,8 @@ oc代码
 	"label1":{
             ":className":"UILabel",
             ":viewData":{
-                "FontSize":24,
-                "FontFamily":"WhatEverYouLike"
+                "fontSize":24,
+                "text":"Hello World!"
             }
     }
 }
