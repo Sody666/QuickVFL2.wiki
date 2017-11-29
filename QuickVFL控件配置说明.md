@@ -72,7 +72,7 @@ API：
 ### UIButton
 - text: 字符串。按钮的文本。
 - textColor: 字符串。文本颜色。定义跟backgroundColor一致。
-- tapEvent: 字符串。点击事件要响应的回调。比如 "onSubmitButtonClicked:"
+- tapEvent: 字符串。点击事件要响应的回调。比如 "onSubmitButtonClicked:"。请注意，在你布局的时候，传进来的holder里必须要响应此方法，否则会抛异常。
 
 ### UITextField
 - placeHolder: 字符串。输入框的占位字符串
