@@ -17,11 +17,12 @@ API：
  *
  * @param key 目标键
  * @param value 可以使用的值
+ * @param holder 控件的持有者。一般情况下是VC
  *
  * @return 是否已经成功处理了此键值对。如果没有成功处理，框架会
  * 继续寻找其他的配置器。
  **/
--(BOOL)QConfigWithKey:(NSString *)key value:(id)value;
+-(BOOL)QConfigWithKey:(NSString *)key value:(id)value holder:(id)holder;
 ```
 你只要实现这方法就可以。QuickVFL会自动探测并调用。
 
@@ -35,22 +36,31 @@ API：
  *
  * @param key 目标键
  * @param value 可以使用的值
+ * @param holder 控件的持有者。一般情况下是VC
  *
  * @return 是否已经成功处理了此键值对。如果没有成功处理，框架会
  * 继续寻找其他的配置器。
  **/
--(BOOL)q_configWithKey:(NSString *)key value:(id)value;
+-(BOOL)q_configWithKey:(NSString *)key value:(id)value holder:(id)holder;
 ```
 
 ## QuickVFL已经支持的控件和配置项
 ### UIView
 以下的配置项适用所有的UIView的子类
 - backgroundColor: 字符串。必须以#打头，并且是16进制的颜色值。可以带上Alpha值。例子：#00FF00, #FF0000FF
+- tintColor: 字符串。tint颜色。定义跟backgroundColor一致。
+- tintAdjustMode: 整数。tint颜色调整模式。它有以下值：
+	- 0: UIViewTintAdjustmentModeAutomatic,
+	- 1: UIViewTintAdjustmentModeNormal,
+	- 2: UIViewTintAdjustmentModeDimmed
 - alpha: 浮点数。0～1之间的数值。
+- tag: 整数。视图的tag
+- enableInteraction: 布尔值。是否开启用户交互。例子: "enableInteraction":false
+- clipSubviews: 布尔值。是否限制子视图的范围。
 ### UILabel
 - text: 字符串。标签的文本。
 - numberOfLines: 整数。标签的最大行数。
-- textColor: 字符串。定义跟backgroundColor一致。
+- textColor: 字符串。文本颜色。定义跟backgroundColor一致。
 - fontSize: 浮点数。字体的大小。
 - textAlignment: 整数。文本的对齐方式。值分别有如下：
 	- 0: 左对齐
@@ -61,10 +71,19 @@ API：
 
 ### UIButton
 - text: 字符串。按钮的文本。
-- textColor: 文本颜色。定义跟backgroundColor一致。
+- textColor: 字符串。文本颜色。定义跟backgroundColor一致。
+- tapEvent: 字符串。点击事件要响应的回调。比如 "onSubmitButtonClicked:"
 
 ### UITextField
 - placeHolder: 字符串。输入框的占位字符串
 - text: 字符串。输入框的文本。
 - textColor: 字符串。定义跟backgroundColor一致。
 - fontSize: 浮点数。字体的大小。
+- borderStyle: 整数。输入框的边界风格。值分别有如下：
+	- 0: UITextBorderStyleNone,
+	- 1: UITextBorderStyleLine,
+	- 2: UITextBorderStyleBezel,
+	- 3: UITextBorderStyleRoundedRect
+- secureText: 布尔值。是否要加密文本。
+- adjustToFit: 布尔值。是否自动调整字体大小。
+- minFontSize: 浮点数。调整的最小字体。
