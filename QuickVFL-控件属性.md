@@ -18,7 +18,7 @@
 来个例子:
 ```
 ":layout":"
-   /*在水平方向上去定了widget1的位置*/
+   /*在水平方向上确定了widget1的位置*/
    H:|-[widget1|-|;
    /*  另widget1、widget2左右对齐。
     *  因为widget1水平方向位置已经确定，
@@ -27,17 +27,55 @@
    V:|-[widget1]-[widget2]-| {left, right};
 "
 ```
+### 对约束进行命名
+在某些情境下，布局完了之后，你需要单独把某些约束拎出来处理。比如，把约束的值做一下改变等。此时，你可以使用命名约束。
+
+命名约束使用的时候又一个限制，就是只能在包含一条约束的VFL语句里使用。并且名字全局唯一。命名的时候，使用尖括号包起来即可。比如：
+```
+H:|-[widget]<constraintWidgetLeading>;
+```
+下面的例子就是因为不知道名字该赋给谁而失败了：
+```
+H:|-[widget]-|<constraintWidgetLeading>;
+```
+技巧：对于一个长语句，我们可以把它分拆开来，然后在中间夹带名字。比如：
+```
+H:|-[widget1]-10-[widget2]-|;
+```
+我们想要把两控件的水平距离这约束拎出来。我们可以这样写：
+```
+H:|-[widget1];
+H:[widget2]-|;
+H:[widget1]-10-[widget2] <constraintHorizontalSpaces>;
+```
+在另外一些不方便拆分的语句，比如：
+```
+V:|-[widget1];
+H:|-[widget1]-[widget2]-[widget3]-| {top, bottom};
+```
+因为需要顶部底部对齐，我们不方便拆（记住，VFL语句中的所有控件必须是空间上连续的）。而我们需要把widget2、widget3的水平距离约束拎出来。我们可以这样写：
+```
+V:|-[widget1];
+H:|-[widget1]-[widget2]-(8@250)-[widget3]-| {top, bottom};
+H:[widget2]-8-[widget3] <anyName>;
+```
+也就是，我不拆你了，但我降低目标位置的约束的优先级，然后额外声明一条更高优先级的约束覆盖你。
+
+当然，这种做法又一个限制，就是拎出的约束你不能停用，否则低优先级的约束就会起作用了。遇到这种情况，你可以把低优先级的约束设置为一个很特殊的数字，然后布局完之后，在代码里遍历一遍所有约束，找到这个低优先级的，然后拆掉它。
+
+要注意的是，当你对某一约束声明名字时，QuickVFL认为你在holder里会需要它，你必须在holder里声明这个约束的ivar，否则会报错。
+
 
 ## :scrollV、:scrollH 滚动包容
-表示当前控件的内容要用一个scroll view包起来，然后选项的值是scrollView的名字。一般来说，你应该把scrollView映射到你的VC里，因为你给它包起来的控件设置内容导致高度、宽度变化的时候，你要使用scrollView的接口
+表示当前控件的内容要用一个scroll view包起来，然后选项的值是scrollView的名字。你应该把scrollView映射到你的VC里，因为你给它包起来的控件设置内容导致高度、宽度变化的时候，你要使用scrollView的接口
 ```
 -(void)q_refreshContentView;
 ```
-刷新内容。因此，你不应该给scrollView赋一个匿名的值（以_结尾的名字）。
+刷新内容。
 
 以下是要注意的条目：
 - :scrollV和:scrollH同一时间只能设定一个
-- 当前容器内的所以子控件和layout属性会被转移到scrollView的contentView里
+- 当前容器内的所有子控件和layout属性会被转移到scrollView的contentView里
 
 来个例子：
 
@@ -92,11 +130,10 @@ oc代码
 }
 @end
 ```
-
 ## :className 控件类名
 区分大小写的类名称。所有非容器类型的控件必须都要指定类名。容器类型的控件，假设不指定，则默认为UIView。
-- 布局文件里了指定的类名必须跟ViewController或者View里的映射类一致，活着为其的字类。否则在映射的时候会抛异常。
-- 布局文件里的所有类必须都是UIView的字类，否则会在分析的时候抛异常
+- 布局文件里了指定的类名必须跟ViewController或者View里的映射类一致，或者为其的子类。否则在映射的时候会抛异常。
+- 布局文件里的所有类必须都是UIView的字类，否则会在分析的时候抛异常。
 
 ## :stayWhenCompressed、:stayWhenStretched保持原形
 处在同一方向上的多个控件，当空间不足活着空间多余时，要有控件出来负责形变以满足约束。约束是使用优先级来完成这工作的。同一容器内，为了逻辑清晰，最后统一都指定它们的值。这样就不会发生意外的事情。此两个属性只针对当前控件。属性的值的格式是"方向@优先级"。方向有以下两个值：
@@ -106,7 +143,7 @@ oc代码
 来个例子：
 ```
 {
-	"label1":{
+    "label1":{
             ":className":"UILabel",
             ":stayWhenCompressed":"H@200",
             ":stayWhenStretched":"H@100",
@@ -127,12 +164,12 @@ oc代码
 默认情况下，ios给每个空间设置的挤压保持不变的优先级是1000，拉伸保持不变的优先级是250. 
 
 ## :viewData 控件附属数据
-在布局的时候，你可以给这个控件绑定一些数据（以Json的格式）。QuickVFL会把它们解析出来，然后原封不动地传给解析它的人。你可以自己写一个这个属性的分析器，然后自动化对控件赋值。这样的话，就可以把设计上的事情完全交给UED他们啦。
+在布局的时候，你可以给这个控件绑定一些数据（以Json的格式）。QuickVFL会把它们解析出来，然后对控件进行设置。你可以自己写一个这个属性的分析器，然后自动化对控件赋值。
 
 来个例子：
 ```
 {
-	"label1":{
+    "label1":{
             ":className":"UILabel",
             ":viewData":{
                 "fontSize":24,
@@ -141,8 +178,8 @@ oc代码
     }
 }
 ```
-
-## :widthEqual、:heightEqual 设置宽高
+[点这里查看更多关于控件配置的说明](https://github.com/Sody666/QuickVFL2/wiki/QuickVFL%E6%8E%A7%E4%BB%B6%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
+## :widthEqual、:heightEqual 相对其他控件，设置宽高
 对控件的高度和宽度设定参照比。可以指定另外一个控件，也可以指定自身。属性的值的说明：
 - 完整版: 参照物@比例@方向
 - 同方向：参照物@比例
@@ -153,7 +190,7 @@ oc代码
 例子：
 ```
 {
-	"container1_":{
+    "container1_":{
         "label1_":"UILabel",
         "label2_":"UILabel",
         ":layout":"
@@ -190,7 +227,6 @@ oc代码
     }
 }
 ```
-
 ## 对齐
 一共有以下6个选项：
 - 顶部对齐     ":topAlign"
