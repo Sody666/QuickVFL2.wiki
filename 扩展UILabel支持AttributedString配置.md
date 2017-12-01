@@ -130,4 +130,4 @@ VC：
 - 如果你的扩展里没有实现关键词的配置，则会fallback到框架的配置。如果框架也没有扩展它，则此关键词会被忽略
 
 ## 更多阅读
-[控件配置说明](https://github.com/Sody666/QuickVFL2/wiki/QuickVFL%E6%8E%A7%E4%BB%B6%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
+- [控件配置说明](https://github.com/Sody666/QuickVFL2/wiki/QuickVFL%E6%8E%A7%E4%BB%B6%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
