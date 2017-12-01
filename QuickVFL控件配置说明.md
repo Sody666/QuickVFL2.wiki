@@ -129,6 +129,6 @@ API：
 - obliqueness: 浮点数。设置字形倾斜度，正值右倾，负值左倾 
 - expansion: 浮点数。设置文本横向拉伸属性，正值横向拉伸文本，负值横向压缩文本 
 - ~~NSWritingDirectionAttributeName ->设置文字书写方向，从左向右书写或者从右向左书写~~
-- verticalGlyphForm: 布尔值。文字排版方向，true竖排文本，false表示横排文本
-- link: 字符串，表示设置链接URL地址 
+- ~~verticalGlyphForm: 布尔值。文字排版方向，true竖排文本，false表示横排文本~~
+- ~~link: 字符串，表示设置链接URL地址~~
 - ~~NSAttachmentAttributeName ->设置文本附件,取值为NSTextAttachment对象,常用于文字图片混排~~
