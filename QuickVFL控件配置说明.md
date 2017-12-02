@@ -26,7 +26,7 @@ API：
 ```
 你只要在你的子类里实现这方法，QuickVFL会在布局的时候自动探测并调用。
 
-### 系统控件的配置
+### 系统控件的配置说明
 你碰不到系统控件的代码，你能做的就只有添加一个category，然后附加上配置行为。因此，对于一个控件，你不能在多个地方做配置。
 
 API：
@@ -53,13 +53,11 @@ API：
         <th>关键词</th>
         <th>类型</th>
         <th>说明</th>
-        <th>例子</th>
     </tr>
     <tr>
         <td>backgroundColor</td>
         <td>字符串</td>
-        <td>必须以#打头，并且是16进制的颜色值。可以带上Alpha值。</td>
-        <td>"backgroundColor":<br>"#00FF00", <br>"backgroundColor":<br>"#FF0000FF"</td>
+        <td>必须以#打头，并且是16进制的颜色值。可以带上Alpha值。例子：<br>"backgroundColor":"#00FF00", "backgroundColor":"#FF0000FF"</td>
     </tr>
     <tr>
         <td>tintAdjustMode</td>
@@ -68,37 +66,31 @@ API：
     0: UIViewTintAdjustmentModeAutomatic<br>
     1: UIViewTintAdjustmentModeNormal<br>
     2: UIViewTintAdjustmentModeDimmed</td>
-        <td></td>
     </tr>
     <tr>
         <td>tintColor</td>
         <td>字符串</td>
         <td>tint颜色。定义跟backgroundColor一致。</td>
-        <td></td>
     </tr>
     <tr>
         <td>alpha</td>
         <td>浮点数</td>
         <td>视图的透明度。0～1之间的数值。</td>
-        <td></td>
     </tr>
     <tr>
         <td>tag</td>
         <td>整数</td>
         <td>视图的tag</td>
-        <td></td>
     </tr>
     <tr>
         <td>enableInteraction</td>
         <td>布尔值</td>
-        <td>是否开启用户交互。</td>
-        <td>"enableInteraction":<br>false</td>
+        <td>是否开启用户交互。例子：<br>"enableInteraction":false</td>
     </tr>
     <tr>
         <td>clipSubviews</td>
         <td>布尔值</td>
         <td>是否限制子视图的范围。</td>
-        <td></td>
     </tr>
     <tr>
         <td>contentMode</td>
@@ -118,47 +110,61 @@ API：
             11: 置底左 <br>
             12: 置底右
         </td>
-        <td></td>
     </tr>
 </table>
 
-### UILabel
+### UIControl
+以下的配置项适用所有的UIControl的子类
 <table>
     <tr>
         <th>关键词</th>
         <th>类型</th>
         <th>说明</th>
-        <th>例子</th>
+    </tr>
+    <tr>
+        <td>tapEvent</td>
+        <td>字符串</td>
+        <td>点击事件的回调。请注意，在你布局的时候，<br>传进来的holder里必须要响应此方法，否则会抛异常。例子<br>"tapEvent":"onSubmitButtonClicked:"</td>
+    </tr>
+    <tr>
+        <td>valueChangedEvent</td>
+        <td>字符串</td>
+        <td>control的值发生变化时的回调。请注意，在你布局的时候，<br>传进来的holder里必须要响应此方法，否则会抛异常。例子：<br>"valueChangedEvent":"onSliderValueChanged:"</td>
+    </tr>
+</table>
+
+### UILabel
+以下配置适用于标签类及其子类
+<table>
+    <tr>
+        <th>关键词</th>
+        <th>类型</th>
+        <th>说明</th>
     </tr>
     <tr>
         <td>text</td>
         <td>字符串</td>
         <td>标签的文本</td>
-        <td></td>
     </tr>
     <tr>
         <td>attributedText</td>
         <td>列表</td>
         <td>富文本标题。具体定义请看“AttributedString 配置说明”章节</td>
-        <td></td>
     </tr>
     <tr>
         <td>numberOfLines</td>
         <td>整数</td>
         <td>标签的最大行数。如果是0，则表示任意多行</td>
-        <td></td>
     </tr>
     <tr>
         <td>textColor</td>
         <td>字符串</td>
         <td>文本颜色。定义跟backgroundColor一致。</td>
-        <td></td>
     </tr>
     <tr>
         <td>fontSize</td>
         <td>浮点数</td>
         <td>字体的大小</td>
-        <td></td>
     </tr>
     <tr>
         <td>textAlignment</td>
@@ -169,7 +175,6 @@ API：
             2: 右对齐<br>
             3: Justified<br>
             4: Natual</td>
-        <td></td>
     </tr>
     <tr>
         <td>lineBreak</td>
@@ -181,7 +186,6 @@ API：
             3: 头截断，...wxyz<br>
             4: 尾截断，abcd...<br>
             5: 中间截断，ab...yz
-        <td></td>
     </tr>
     <tr>
         <td>baselineAdjustment</td>
@@ -190,93 +194,76 @@ API：
             0: 对齐底线(默认值)<br>
             1: 对齐中间<br>
             2: 不调整<br>
-        <td></td>
     </tr>
 </table>
 
 ### UIButton
+以下配置适用于按钮类及其子类
 <table>
     <tr>
         <th>关键词</th>
         <th>类型</th>
         <th>说明</th>
-        <th>例子</th>
     </tr>
     <tr>
         <td>text</td>
         <td>字符串</td>
         <td>按钮的文本</td>
-        <td></td>
     </tr>
     <tr>
         <td>attributedText</td>
         <td>列表</td>
         <td>富文本标题。具体定义请看“AttributedString 配置说明”章节</td>
-        <td></td>
     </tr>
     <tr>
         <td>textColor</td>
         <td>字符串</td>
         <td>文本颜色。定义跟backgroundColor一致。</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td>tapEvent</td>
-        <td>字符串</td>
-        <td>点击事件要响应的回调。请注意，在你布局的时候，<br>传进来的holder里必须要响应此方法，否则会抛异常。</td>
-        <td>"tapEvent":<br>"onSubmitButtonClicked:"</td>
     </tr>
 </table>
 
 ### UITextField
+以下配置适用于UITextField类及其子类
 <table>
     <tr>
         <th>关键词</th>
         <th>类型</th>
         <th>说明</th>
-        <th>例子</th>
     </tr>
     <tr>
         <td>text</td>
         <td>字符串</td>
         <td>输入框的文本</td>
-        <td></td>
     </tr>
     <tr>
         <td>placeHolder</td>
         <td>字符串</td>
         <td>输入框的占位字符串</td>
-        <td></td>
     </tr>
     <tr>
         <td>textColor</td>
         <td>字符串</td>
         <td>文本颜色。定义跟backgroundColor一致。</td>
-        <td></td>
     </tr>
     <tr>
         <td>fontSize</td>
         <td>浮点数</td>
         <td>字体的大小</td>
-        <td></td>
     </tr>
     <tr>
         <td>secureText</td>
         <td>布尔值</td>
         <td>是否要加密文本</td>
-        <td></td>
     </tr>
     <tr>
         <td>adjustToFit</td>
         <td>布尔值</td>
         <td>是否自动调整字体大小</td>
-        <td></td>
     </tr>
     <tr>
         <td>minFontSize</td>
         <td>浮点数</td>
         <td>调整的最小字体</td>
-        <td></td>
     </tr>
     <tr>
         <td>borderStyle</td>
@@ -287,7 +274,149 @@ API：
             2: UITextBorderStyleBezel<br>
             3: UITextBorderStyleRoundedRect<br>
     </td>
-        <td></td>
+    </tr>
+</table>
+
+### UISegmentedControl
+以下配置适用于UISegmentedControl类及其子类
+<table>
+    <tr>
+        <th>关键词</th>
+        <th>类型</th>
+        <th>说明</th>
+    </tr>
+    <tr>
+        <td>titles</td>
+        <td>列表</td>
+        <td>标题列表</td>
+    </tr>
+    <tr>
+        <td>momentary</td>
+        <td>布尔值</td>
+        <td>是否在被选中后即刻取消选中效果</td>
+    </tr>
+</table>
+
+### UISlider
+以下配置适用于UISlider类及其子类
+<table>
+    <tr>
+        <th>关键词</th>
+        <th>类型</th>
+        <th>说明</th>
+    </tr>
+    <tr>
+        <td>min</td>
+        <td>浮点数</td>
+        <td>最小值</td>
+    </tr>
+    <tr>
+        <td>max</td>
+        <td>浮点数</td>
+        <td>最大值</td>
+    </tr>
+    <tr>
+        <td>current</td>
+        <td>浮点数</td>
+        <td>当前值</td>
+    </tr>
+</table>
+
+### UISwitch
+以下配置适用于UISwitch类及其子类
+<table>
+    <tr>
+        <th>关键词</th>
+        <th>类型</th>
+        <th>说明</th>
+    </tr>
+    <tr>
+        <td>on</td>
+        <td>布尔值</td>
+        <td>是否处于打开状态i</td>
+    </tr>
+</table>
+
+### UIActivityIndicatorView
+以下配置适用于UIActivityIndicatorView类及其子类
+<table>
+    <tr>
+        <th>关键词</th>
+        <th>类型</th>
+        <th>说明</th>
+    </tr>
+    <tr>
+        <td>animating</td>
+        <td>布尔值</td>
+        <td>是否正在转</td>
+    </tr>
+        <tr>
+        <td>hideOnStopped</td>
+        <td>布尔值</td>
+        <td>是否不转的时候自动隐藏</td>
+    </tr>
+        <tr>
+        <td>style</td>
+        <td>整数</td>
+        <td>菊花类型。可用值有：<br>
+            0: 大白风格<br>
+            1: 小白风格<br>
+            2：灰色风格<br><br>
+            Note: 如果要订制其他大小，请用动画的拉伸效果处理。
+        </td>
+    </tr>
+</table>
+
+### UIProgressView
+以下配置适用于UIProgressView类及其子类
+<table>
+    <tr>
+        <th>关键词</th>
+        <th>类型</th>
+        <th>说明</th>
+    </tr>
+    <tr>
+        <td>style</td>
+        <td>整数</td>
+        <td>进度条的风格。可选值有如下：<br>
+            0: 默认风格<br>
+            1: 在工具条里的风格<br>
+        </td>
+    </tr>
+    <tr>
+        <td>progress</td>
+        <td>浮点数</td>
+        <td>进度，0～1之间的值。</td>
+    </tr>
+</table>
+
+### UIPageControl
+以下配置适用于UIPageControl类及其子类
+<table>
+    <tr>
+        <th>关键词</th>
+        <th>类型</th>
+        <th>说明</th>
+    </tr>
+    <tr>
+        <td>count</td>
+        <td>整数</td>
+        <td>总页数</td>
+    </tr>
+    <tr>
+        <td>current</td>
+        <td>整数</td>
+        <td>当前页码</td>
+    </tr>
+    <tr>
+        <td>hideForSingle</td>
+        <td>布尔值</td>
+        <td>当只有一页的时候自动隐藏</td>
+    </tr>
+    <tr>
+        <td>deferDisplay</td>
+        <td>布尔值</td>
+        <td>延后展示变化</td>
     </tr>
 </table>
 
@@ -311,67 +440,56 @@ API：
         <th>关键词</th>
         <th>类型</th>
         <th>说明</th>
-        <th>例子</th>
     </tr>
     <tr>
         <td>text</td>
         <td>字符串</td>
         <td>段内文本内容,必须要有</td>
-        <td></td>
     </tr>
     <tr>
         <td>clear</td>
         <td>布尔值</td>
         <td>是否要清除此前的段的属性</td>
-        <td></td>
     </tr>
     <tr>
         <td>fontSize</td>
         <td>浮点数</td>
         <td>字体的大小</td>
-        <td></td>
     </tr>
     <tr>
         <td></td>
         <td></td>
         <td><s>NSParagraphStyleAttributeName ->设置文本段落排版格式，取值为 NSParagraphStyle 对象</s></td>
-        <td></td>
     </tr>
     <tr>
         <td>foregroundColor</td>
         <td>字符串</td>
         <td>前景颜色</td>
-        <td></td>
     </tr>
     <tr>
         <td>backgroundColor</td>
         <td>字符串</td>
         <td>字体所在区域背景颜色</td>
-        <td></td>
     </tr>
     <tr>
         <td>ligature</td>
         <td>布尔值</td>
         <td>是否使用默认连体字符</td>
-        <td></td>
     </tr>
     <tr>
         <td>kern</td>
         <td>整数</td>
         <td>字符间距，正值间距加宽，负值间距变窄</td>
-        <td></td>
     </tr>
     <tr>
         <td>strike</td>
         <td>布尔值</td>
         <td>是否使用删除线</td>
-        <td></td>
     </tr>
     <tr>
         <td>strikeColor</td>
         <td>字符串</td>
         <td>删除线颜色，默认为黑色</td>
-        <td></td>
     </tr>
     <tr>
         <td>underline</td>
@@ -381,78 +499,65 @@ API：
             1: 单线<br>
             2: 粗线<br>
             9: 双线<br> </td>
-        <td></td>
     </tr>
     <tr>
         <td>underlineColor</td>
         <td>字符串</td>
         <td>下划线颜色</td>
-        <td></td>
     </tr>
     <tr>
         <td>stroke</td>
         <td>布尔值</td>
         <td>是否使用空心字体效果</td>
-        <td></td>
     </tr>
     <tr>
         <td>strokeColor</td>
         <td>字符串</td>
         <td>空心效果颜色</td>
-        <td></td>
     </tr>
     <tr>
         <td></td>
         <td></td>
         <td><s>NSShadowAttributeName ->设置阴影属性，取值为 NSShadow 对象</s></td>
-        <td></td>
     </tr>
     <tr>
         <td></td>
         <td></td>
         <td><s>NSTextEffectAttributeName ->设置文本特殊效果，取值为 NSString 对象，目前只有图版印刷效果可用</s></td>
-        <td></td>
     </tr>
     <tr>
         <td>baselineOffset</td>
         <td>浮点数</td>
         <td>基线偏移值,正值上偏,负值下偏</td>
-        <td></td>
     </tr>
     <tr>
         <td>obliqueness</td>
         <td>浮点数</td>
         <td>字形倾斜度，正值右倾，负值左倾 </td>
-        <td></td>
     </tr>
     <tr>
         <td>expansion</td>
         <td>浮点数</td>
         <td>文本横向拉伸属性，正值横向拉伸文本，负值横向压缩文本</td>
-        <td></td>
     </tr>
     <tr>
         <td></td>
         <td></td>
         <td><s>NSWritingDirectionAttributeName ->设置文字书写方向，从左向右书写或者从右向左书写</s></td>
-        <td></td>
     </tr>
     <tr>
         <td><s>verticalGlyphForm</s></td>
         <td><s>布尔值</s></td>
         <td><s>是否要竖排排版</s></td>
-        <td></td>
     </tr>
     <tr>
         <td><s>link</s></td>
         <td><s>字符串</s></td>
         <td><s>链接URL地址</s></td>
-        <td></td>
     </tr>
     <tr>
         <td></td>
         <td></td>
         <td><s>NSAttachmentAttributeName ->设置文本附件,取值为NSTextAttachment对象,常用于文字图片混排</s></td>
-        <td></td>
     </tr>
 </table>
