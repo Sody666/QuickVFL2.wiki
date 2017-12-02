@@ -59,7 +59,7 @@ API：
         <td>backgroundColor</td>
         <td>字符串</td>
         <td>必须以#打头，并且是16进制的颜色值。可以带上Alpha值。</td>
-        <td>"backgroundColor":"#00FF00", <br>"backgroundColor":"#FF0000FF"</td>
+        <td>"backgroundColor":<br>"#00FF00", <br>"backgroundColor":<br>"#FF0000FF"</td>
     </tr>
     <tr>
         <td>tintAdjustMode</td>
@@ -92,7 +92,7 @@ API：
         <td>enableInteraction</td>
         <td>布尔值</td>
         <td>是否开启用户交互。</td>
-        <td>"enableInteraction": false</td>
+        <td>"enableInteraction":<br>false</td>
     </tr>
     <tr>
         <td>clipSubviews</td>
