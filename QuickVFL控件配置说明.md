@@ -47,48 +47,208 @@ API：
 ## QuickVFL默认支持的控件和配置项
 ### UIView
 以下的配置项适用所有的UIView的子类
-- backgroundColor: 字符串。必须以#打头，并且是16进制的颜色值。可以带上Alpha值。例子：#00FF00, #FF0000FF
-- tintColor: 字符串。tint颜色。定义跟backgroundColor一致。
-- tintAdjustMode: 整数。tint颜色调整模式。它有以下值：
-    - 0: UIViewTintAdjustmentModeAutomatic,
-    - 1: UIViewTintAdjustmentModeNormal,
-    - 2: UIViewTintAdjustmentModeDimmed
-- alpha: 浮点数。0～1之间的数值。
-- tag: 整数。视图的tag
-- enableInteraction: 布尔值。是否开启用户交互。例子: "enableInteraction":false
-- clipSubviews: 布尔值。是否限制子视图的范围。
+
+<table>
+    <tr>
+        <th>关键词</th>
+        <th>类型</th>
+        <th>说明</th>
+        <th>例子</th>
+    </tr>
+    <tr>
+        <td>backgroundColor</td>
+        <td>字符串</td>
+        <td>必须以#打头，并且是16进制的颜色值。可以带上Alpha值。</td>
+        <td>"backgroundColor":"#00FF00", <br>"backgroundColor":"#FF0000FF"</td>
+    </tr>
+    <tr>
+        <td>tintAdjustMode</td>
+        <td>整数</td>
+        <td>tint颜色调整模式。它有以下值：<br>
+    0: UIViewTintAdjustmentModeAutomatic<br>
+    1: UIViewTintAdjustmentModeNormal<br>
+    2: UIViewTintAdjustmentModeDimmed</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>tintColor</td>
+        <td>字符串</td>
+        <td>tint颜色。定义跟backgroundColor一致。</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>alpha</td>
+        <td>浮点数</td>
+        <td>视图的透明度。0～1之间的数值。</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>tag</td>
+        <td>整数</td>
+        <td>视图的tag</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>enableInteraction</td>
+        <td>布尔值</td>
+        <td>是否开启用户交互。</td>
+        <td>"enableInteraction": false</td>
+    </tr>
+    <tr>
+        <td>clipSubviews</td>
+        <td>布尔值</td>
+        <td>是否限制子视图的范围。</td>
+        <td></td>
+    </tr>
+</table>
+
 ### UILabel
-- text: 字符串。标签的文本。
-- attributedText: 富文本标题。具体定义请看“AttributedString 配置说明”章节
-- numberOfLines: 整数。标签的最大行数。
-- textColor: 字符串。文本颜色。定义跟backgroundColor一致。
-- fontSize: 浮点数。字体的大小。
-- textAlignment: 整数。文本的对齐方式。值分别有如下：
-    - 0: 左对齐
-    - 1: 居中对齐
-    - 2: 右对齐
-    - 3: Justified
-    - 4: Natual
+<table>
+    <tr>
+        <th>关键词</th>
+        <th>类型</th>
+        <th>说明</th>
+        <th>例子</th>
+    </tr>
+    <tr>
+        <td>text</td>
+        <td>字符串</td>
+        <td>标签的文本</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>attributedText</td>
+        <td>列表</td>
+        <td>富文本标题。具体定义请看“AttributedString 配置说明”章节</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>numberOfLines</td>
+        <td>整数</td>
+        <td>标签的最大行数。如果是0，则表示任意多行</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>textColor</td>
+        <td>字符串</td>
+        <td>文本颜色。定义跟backgroundColor一致。</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>fontSize</td>
+        <td>浮点数</td>
+        <td>字体的大小</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>textAlignment</td>
+        <td>整数</td>
+        <td>文本的对齐方式。值分别有如下：<br>
+            0: 左对齐<br>
+            1: 居中对齐<br>
+            2: 右对齐<br>
+            3: Justified<br>
+            4: Natual</td>
+        <td></td>
+    </tr>
+</table>
 
 ### UIButton
-- text: 字符串。按钮的文本。
-- attributedText: 富文本标题。具体定义请看“AttributedString 配置说明”章节
-- textColor: 字符串。文本颜色。定义跟backgroundColor一致。
-- tapEvent: 字符串。点击事件要响应的回调。比如 "onSubmitButtonClicked:"。请注意，在你布局的时候，传进来的holder里必须要响应此方法，否则会抛异常。
+<table>
+    <tr>
+        <th>关键词</th>
+        <th>类型</th>
+        <th>说明</th>
+        <th>例子</th>
+    </tr>
+    <tr>
+        <td>text</td>
+        <td>字符串</td>
+        <td>按钮的文本</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>attributedText</td>
+        <td>列表</td>
+        <td>富文本标题。具体定义请看“AttributedString 配置说明”章节</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>textColor</td>
+        <td>字符串</td>
+        <td>文本颜色。定义跟backgroundColor一致。</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>tapEvent</td>
+        <td>字符串</td>
+        <td>点击事件要响应的回调。请注意，在你布局的时候，<br>传进来的holder里必须要响应此方法，否则会抛异常。</td>
+        <td>"tapEvent":<br>"onSubmitButtonClicked:"</td>
+    </tr>
+</table>
 
 ### UITextField
-- placeHolder: 字符串。输入框的占位字符串
-- text: 字符串。输入框的文本。
-- textColor: 字符串。定义跟backgroundColor一致。
-- fontSize: 浮点数。字体的大小。
-- borderStyle: 整数。输入框的边界风格。值分别有如下：
-    - 0: UITextBorderStyleNone,
-    - 1: UITextBorderStyleLine,
-    - 2: UITextBorderStyleBezel,
-    - 3: UITextBorderStyleRoundedRect
-- secureText: 布尔值。是否要加密文本。
-- adjustToFit: 布尔值。是否自动调整字体大小。
-- minFontSize: 浮点数。调整的最小字体。
+<table>
+    <tr>
+        <th>关键词</th>
+        <th>类型</th>
+        <th>说明</th>
+        <th>例子</th>
+    </tr>
+    <tr>
+        <td>text</td>
+        <td>字符串</td>
+        <td>输入框的文本</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>placeHolder</td>
+        <td>字符串</td>
+        <td>输入框的占位字符串</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>textColor</td>
+        <td>字符串</td>
+        <td>文本颜色。定义跟backgroundColor一致。</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>fontSize</td>
+        <td>浮点数</td>
+        <td>字体的大小</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>secureText</td>
+        <td>布尔值</td>
+        <td>是否要加密文本</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>adjustToFit</td>
+        <td>布尔值</td>
+        <td>是否自动调整字体大小</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>minFontSize</td>
+        <td>浮点数</td>
+        <td>调整的最小字体</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>borderStyle</td>
+        <td>整数</td>
+        <td>输入框的边界风格。值分别有如下：<br>
+            0: UITextBorderStyleNone<br>
+            1: UITextBorderStyleLine<br>
+            2: UITextBorderStyleBezel<br>
+            3: UITextBorderStyleRoundedRect<br>
+    </td>
+        <td></td>
+    </tr>
+</table>
 
 ## AttributedString 配置说明
 如果你要使用attributedString配置文本，可使用分段的描述体说明清楚你的样式。每段样式必须要有text字段。每一个分段的样式会自动继承上一段的样式。来一个例子：
@@ -105,30 +265,153 @@ API：
 ]
 ```
 以下是支持的关键词：
-- text：字符串。必须要有，表示段内文本内容
-- clear：布尔值。表示是否要清除此前的段的属性
-- fontSize: 浮点数。字体大小。
-- ~~NSParagraphStyleAttributeName ->设置文本段落排版格式，取值为 NSParagraphStyle 对象~~
-- foregroundColor: 字符串。前景颜色。必须以#打头，并且是16进制的颜色值。可以带上Alpha值。例子：#00FF00, #FF0000FF  
-- backgroundColor: 字符串。字体所在区域背景颜色。定义跟前景颜色一致。
-- ligature: 布尔值。true表示使用默认连体字符；false表示不使用。
-- kern: 整数。设置字符间距，正值间距加宽，负值间距变窄。
-- strike: 布尔值。true表示使用删除线，fasle表示不使用。
-- strikeColor: 字符串。删除线颜色。定义跟前景颜色一致。 
-- underline: 整数。下划线风格。它有以下类型：
-    - 0: 没有下划线
-    - 1: 单线
-    - 2: 粗线
-    - 9: 双线 
-- underlineColor: 字符串。下划线颜色。定义跟前景颜色一致。  
-- stroke: 布尔值。true中空效果，fasle表示填充效果。
-- strokeColor: 字符串。填充部分颜色。定义跟前景颜色一致。
-- ~~NSShadowAttributeName ->设置阴影属性，取值为 NSShadow 对象~~
-- ~~NSTextEffectAttributeName ->设置文本特殊效果，取值为 NSString 对象，目前只有图版印刷效果可用~~
-- baselineOffset: 浮点数。设置基线偏移值,正值上偏,负值下偏。
-- obliqueness: 浮点数。设置字形倾斜度，正值右倾，负值左倾 
-- expansion: 浮点数。设置文本横向拉伸属性，正值横向拉伸文本，负值横向压缩文本 
-- ~~NSWritingDirectionAttributeName ->设置文字书写方向，从左向右书写或者从右向左书写~~
-- ~~verticalGlyphForm: 布尔值。文字排版方向，true竖排文本，false表示横排文本~~
-- ~~link: 字符串，表示设置链接URL地址~~
-- ~~NSAttachmentAttributeName ->设置文本附件,取值为NSTextAttachment对象,常用于文字图片混排~~
+<table>
+    <tr>
+        <th>关键词</th>
+        <th>类型</th>
+        <th>说明</th>
+        <th>例子</th>
+    </tr>
+    <tr>
+        <td>text</td>
+        <td>字符串</td>
+        <td>段内文本内容,必须要有</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>clear</td>
+        <td>布尔值</td>
+        <td>是否要清除此前的段的属性</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>fontSize</td>
+        <td>浮点数</td>
+        <td>字体的大小</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td></td>
+        <td></td>
+        <td><s>NSParagraphStyleAttributeName ->设置文本段落排版格式，取值为 NSParagraphStyle 对象</s></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>foregroundColor</td>
+        <td>字符串</td>
+        <td>前景颜色</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>backgroundColor</td>
+        <td>字符串</td>
+        <td>字体所在区域背景颜色</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>ligature</td>
+        <td>布尔值</td>
+        <td>是否使用默认连体字符</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>kern</td>
+        <td>整数</td>
+        <td>字符间距，正值间距加宽，负值间距变窄</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>strike</td>
+        <td>布尔值</td>
+        <td>是否使用删除线</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>strikeColor</td>
+        <td>字符串</td>
+        <td>删除线颜色，默认为黑色</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>underline</td>
+        <td>整数</td>
+        <td>下划线风格。它有以下类型：<br>
+            0: 没有下划线<br>
+            1: 单线<br>
+            2: 粗线<br>
+            9: 双线<br> </td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>underlineColor</td>
+        <td>字符串</td>
+        <td>下划线颜色</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>stroke</td>
+        <td>布尔值</td>
+        <td>是否使用空心字体效果</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>strokeColor</td>
+        <td>字符串</td>
+        <td>空心效果颜色</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td></td>
+        <td></td>
+        <td><s>NSShadowAttributeName ->设置阴影属性，取值为 NSShadow 对象</s></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td></td>
+        <td></td>
+        <td><s>NSTextEffectAttributeName ->设置文本特殊效果，取值为 NSString 对象，目前只有图版印刷效果可用</s></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>baselineOffset</td>
+        <td>浮点数</td>
+        <td>基线偏移值,正值上偏,负值下偏</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>obliqueness</td>
+        <td>浮点数</td>
+        <td>字形倾斜度，正值右倾，负值左倾 </td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>expansion</td>
+        <td>浮点数</td>
+        <td>文本横向拉伸属性，正值横向拉伸文本，负值横向压缩文本</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td></td>
+        <td></td>
+        <td><s>NSWritingDirectionAttributeName ->设置文字书写方向，从左向右书写或者从右向左书写</s></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><s>verticalGlyphForm</s></td>
+        <td><s>布尔值</s></td>
+        <td><s>是否要竖排排版</s></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><s>link</s></td>
+        <td><s>字符串</s></td>
+        <td><s>链接URL地址</s></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td></td>
+        <td></td>
+        <td><s>NSAttachmentAttributeName ->设置文本附件,取值为NSTextAttachment对象,常用于文字图片混排</s></td>
+        <td></td>
+    </tr>
+</table>
