@@ -100,6 +100,26 @@ API：
         <td>是否限制子视图的范围。</td>
         <td></td>
     </tr>
+    <tr>
+        <td>contentMode</td>
+        <td>整数</td>
+        <td>视图边界发生变化时，内容布局方式。它的值有如下：<br>
+            0: 拉伸填充<br>
+            1: 按比例拉伸适配（宽和高有一者填满，其他为透明色）<br>
+            2: 按比例拉伸填充（宽和高有一者填满，另外一者超出）<br>
+            3: 重绘  (调用 -setNeedsDisplay)<br>
+            4: 置中  （保持原大小）<br>
+            5: 置顶 <br>
+            6: 置底 <br>
+            7: 置左 <br>
+            8: 置右 <br>
+            9: 置顶左 <br>
+            10: 置顶右 <br>
+            11: 置底左 <br>
+            12: 置底右
+        </td>
+        <td></td>
+    </tr>
 </table>
 
 ### UILabel
@@ -149,6 +169,27 @@ API：
             2: 右对齐<br>
             3: Justified<br>
             4: Natual</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>lineBreak</td>
+        <td>整数</td>
+        <td>文本换行模式。值分别有如下：<br>
+            0: 单词分界<br>
+            1: 字母分界<br>
+            2: 简单截取<br>
+            3: 头截断，...wxyz<br>
+            4: 尾截断，abcd...<br>
+            5: 中间截断，ab...yz
+        <td></td>
+    </tr>
+    <tr>
+        <td>baselineAdjustment</td>
+        <td>整数</td>
+        <td>文本太长时，如何调整文本的底线。它的值有如下：<br>
+            0: 对齐底线(默认值)<br>
+            1: 对齐中间<br>
+            2: 不调整<br>
         <td></td>
     </tr>
 </table>
