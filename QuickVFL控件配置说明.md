@@ -55,6 +55,16 @@ API：
         <th>说明</th>
     </tr>
     <tr>
+        <td>className</td>
+        <td>字符串</td>
+        <td>指定当前控件的类名</td>
+    </tr>
+    <tr>
+        <td>tapEvent</td>
+        <td>字符串</td>
+        <td>点击事件的回调。请注意，在你布局的时候，<br>传进来的holder里必须要响应此方法，否则会抛异常。这里的处理和UIControl的tapEvent的处理差别在于，这里使用Tap手势识别进行处理。例子<br>"tapEvent":"onMaskTapped"</td>
+    </tr>
+    <tr>
         <td>backgroundColor</td>
         <td>字符串</td>
         <td>必须以#打头，并且是16进制的颜色值。可以带上Alpha值。例子：<br>"backgroundColor":"#00FF00", "backgroundColor":"#FF0000FF"</td>
@@ -219,6 +229,11 @@ API：
         <td>textColor</td>
         <td>字符串</td>
         <td>文本颜色。定义跟backgroundColor一致。如果要针对状态进行设置，请参看”状态配置说明“章节</td>
+    </tr>
+    <tr>
+        <td>fontSize</td>
+        <td>浮点数</td>
+        <td>title字体的大小</td>
     </tr>
 </table>
 
