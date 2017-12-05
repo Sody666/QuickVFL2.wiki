@@ -62,7 +62,7 @@ API：
     <tr>
         <td>tapEvent</td>
         <td>字符串</td>
-        <td>点击事件的回调。请注意，在你布局的时候，<br>传进来的holder里必须要响应此方法，否则会抛异常。<br>这里的处理和UIControl的tapEvent的处理差别在于，这里使用Tap手势识别进行处理。例子<br>"tapEvent":"onMaskTapped"</td>
+        <td>点击事件的回调。请注意，在你布局的时候，<br>传进来的holder里必须要响应此方法，否则会抛异常。<br>这里的处理和UIControl的tapEvent的处理差别在于，<br>这里使用Tap手势识别进行处理。例子<br>"tapEvent":"onMaskTapped"</td>
     </tr>
     <tr>
         <td>backgroundColor</td>
