@@ -208,17 +208,17 @@ API：
     <tr>
         <td>text</td>
         <td>字符串</td>
-        <td>按钮的文本</td>
+        <td>按钮的文本。如果要针对状态进行设置，请参看”状态配置说明“章节</td>
     </tr>
     <tr>
         <td>attributedText</td>
         <td>列表</td>
-        <td>富文本标题。具体定义请看“AttributedString 配置说明”章节</td>
+        <td>富文本标题。具体定义请看“AttributedString 配置说明”章节。<br>如果要针对状态进行设置，请参看”状态配置说明“章节</td>
     </tr>
     <tr>
         <td>textColor</td>
         <td>字符串</td>
-        <td>文本颜色。定义跟backgroundColor一致。</td>
+        <td>文本颜色。定义跟backgroundColor一致。如果要针对状态进行设置，请参看”状态配置说明“章节</td>
     </tr>
 </table>
 
@@ -419,6 +419,26 @@ API：
         <td>延后展示变化</td>
     </tr>
 </table>
+
+## 状态配置说明
+某些控件，譬如UIButton，设置某些属性的时候，可以指定目标状态。比如，设置UIButton的title，你可以指定为Normal状态。配置控件的时候，可以把值摊开，然后使用状态。比如：
+```
+"text":"button title"
+```
+```
+"text":{
+    "normal":"button title",
+    "disabled": "button disabled"
+}
+```
+
+关键词|说明
+-|-
+normal|正常状态
+disabled|禁用状态
+selected|被选中状态
+highLighted|高亮状态
+focused|（触屏）集中状态
 
 ## AttributedString 配置说明
 如果你要使用attributedString配置文本，可使用分段的描述体说明清楚你的样式。每段样式必须要有text字段。每一个分段的样式会自动继承上一段的样式。来一个例子：
