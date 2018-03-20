@@ -121,6 +121,16 @@ API：
             12: 置底右
         </td>
     </tr>
+    <tr>
+        <td>boarderColor</td>
+        <td>视图边框颜色。</td>
+        <td>视图边框颜色。调试用。定义跟backgroundColor一致。如果没有配合设置boarderWidth，则会自动设置boarderWidth为1.</td>
+    </tr>
+    <tr>
+        <td>boarderWidth</td>
+        <td>浮点数</td>
+        <td>视图边框线条粗细度。调试用。</td>
+    </tr>
 </table>
 
 ### UIControl
