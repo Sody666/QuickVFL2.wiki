@@ -187,6 +187,11 @@ API：
         <td>字体的大小</td>
     </tr>
     <tr>
+        <td>font</td>
+        <td>字符串</td>
+        <td>字体名称。如果没能找到字体，则使用系统字体</td>
+    </tr>
+    <tr>
         <td>textAlignment</td>
         <td>整数</td>
         <td>文本的对齐方式。值分别有如下：<br>
@@ -245,6 +250,11 @@ API：
         <td>浮点数</td>
         <td>title字体的大小</td>
     </tr>
+    <tr>
+        <td>font</td>
+        <td>字符串</td>
+        <td>字体名称。如果没能找到字体，则使用系统字体</td>
+    </tr>
 </table>
 
 ### UITextField
@@ -274,6 +284,11 @@ API：
         <td>fontSize</td>
         <td>浮点数</td>
         <td>字体的大小</td>
+    </tr>
+    <tr>
+        <td>font</td>
+        <td>字符串</td>
+        <td>字体名称。如果没能找到字体，则使用系统字体</td>
     </tr>
     <tr>
         <td>secureText</td>
@@ -500,6 +515,11 @@ focused|（触屏）集中状态
         <td>fontSize</td>
         <td>浮点数</td>
         <td>字体的大小</td>
+    </tr>
+    <tr>
+        <td>font</td>
+        <td>字符串</td>
+        <td>字体名称。如果没能找到字体，则使用系统字体</td>
     </tr>
     <tr>
         <td></td>
